@@ -108,6 +108,10 @@ async function run() {
 	let headless = env("MOZ_HEADLESS") === "1";
 	try {
 		let VR = await waitFor(() => Zotero.VenueRank, "Venue Rank startup");
+		// Zotero.VenueRank is set before startup awaits the column, the section and the
+		// menus; a slow Zotero (8 in CI) let the checks below run in between.
+		await waitFor(() => VR.columnKey && VR.sectionID
+			&& Zotero.getMainWindow()?.document.getElementById("venuerank-tag-items"), "the end of startup").catch(() => null);
 		let C = VenueRankCoreOf();
 		let win = await waitFor(() => {
 			let w = Zotero.getMainWindow();
