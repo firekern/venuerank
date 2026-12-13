@@ -1,0 +1,156 @@
+/* Rank badges in the items list, and the settings pane. */
+
+.venuerank-badge {
+	display: inline-block;
+	min-width: 2.2em;
+	padding: 0 5px;
+	border-radius: 4px;
+	font-size: 0.86em;
+	font-weight: 600;
+	line-height: 1.5;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+	color: #5b6169;
+	background: rgba(128, 128, 128, 0.16);
+}
+
+/* Conferences get an outline, journals a plain fill: Q2 and A share a colour. */
+.venuerank-badge[data-kind="core"] {
+	box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.venuerank-badge[data-tier="1"] { color: #1a7f37; background: rgba(46, 160, 67, 0.16); }
+.venuerank-badge[data-tier="2"] { color: #0b5cc4; background: rgba(56, 132, 255, 0.15); }
+.venuerank-badge[data-tier="3"] { color: #8a5a00; background: rgba(212, 167, 44, 0.22); }
+.venuerank-badge[data-tier="4"] { color: #b3301b; background: rgba(232, 90, 60, 0.15); }
+
+@media (prefers-color-scheme: dark) {
+	.venuerank-badge { color: #a9b0b8; }
+	.venuerank-badge[data-tier="1"] { color: #56d364; }
+	.venuerank-badge[data-tier="2"] { color: #79b8ff; }
+	.venuerank-badge[data-tier="3"] { color: #e3b341; }
+	.venuerank-badge[data-tier="4"] { color: #ff8b78; }
+}
+
+/* On a selected row Zotero paints the accent colour; the badge follows its text. */
+.virtualized-table:focus-within .row.selected .venuerank-badge {
+	color: inherit;
+	background: rgba(255, 255, 255, 0.24);
+}
+
+.venuerank-source {
+	margin-bottom: 18px;
+}
+
+.venuerank-source h2 {
+	margin: 0 0 6px;
+	font-size: 1.1em;
+}
+
+.venuerank-source p {
+	margin: 4px 0;
+}
+
+.venuerank-status {
+	font-weight: 600;
+}
+
+.venuerank-error {
+	color: #c4321c;
+}
+
+.venuerank-buttons {
+	display: flex;
+	gap: 8px;
+	margin: 6px 0;
+}
+
+.venuerank-check {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.venuerank-buttons {
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.venuerank-edition {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* The Venue Rank section of the item pane. */
+
+.venuerank-pane {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 2px 0 4px;
+}
+
+.venuerank-pane p {
+	margin: 0;
+}
+
+.venuerank-pane-head {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.venuerank-pane-venue {
+	font-weight: 600;
+}
+
+.venuerank-facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	column-gap: 12px;
+	row-gap: 2px;
+	margin: 0;
+}
+
+.venuerank-facts dt {
+	color: var(--fill-secondary, #6b6f75);
+}
+
+.venuerank-facts dd {
+	margin: 0;
+	user-select: text;
+}
+
+.venuerank-pane h4 {
+	margin: 4px 0 0;
+	font-size: 1em;
+	font-weight: 600;
+	color: var(--fill-secondary, #6b6f75);
+}
+
+.venuerank-categories {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.venuerank-categories li {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.venuerank-pane-hint {
+	color: var(--fill-secondary, #6b6f75);
+}
+
+.venuerank-pane-link {
+	color: var(--color-accent, #0b5cc4);
+	cursor: pointer;
+}

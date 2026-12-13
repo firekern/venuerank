@@ -1,0 +1,14 @@
+{
+	"manifest_version": 2,
+	"name": "Venue Rank",
+	"version": "1.0.0",
+	"description": "Shows the SCImago quartile of a journal and the CORE rank of a conference as a badge in Zotero's items list, from CSV files you load.",
+	"applications": {
+		"zotero": {
+			"id": "venuerank@firekern.github.io",
+			"update_url": "https://github.com/firekern/venuerank/releases/latest/download/updates.json",
+			"strict_min_version": "6.999",
+			"strict_max_version": "10.*"
+		}
+	}
+}

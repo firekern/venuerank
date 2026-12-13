@@ -1,0 +1,13 @@
+{
+	"name": "venuerank",
+	"private": true,
+	"version": "1.0.0",
+	"description": "Venue Rank for Zotero: SCImago quartiles and CORE ranks as badges in the items list.",
+	"license": "MIT",
+	"scripts": {
+		"test": "node --test test/*.test.mjs",
+		"build": "bash build.sh",
+		"test:zotero": "bash test/integration/run.sh",
+		"test:zotero:linux": "bash test/integration/linux/run.sh"
+	}
+}

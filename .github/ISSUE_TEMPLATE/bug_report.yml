@@ -1,0 +1,30 @@
+name: Bug report
+description: A wrong rank, a missing badge, or something that does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "Venue Rank 1.0.0, Zotero 8.0, macOS 15"
+    validations:
+      required: true
+  - type: textarea
+    id: venue
+    attributes:
+      label: The item's venue
+      description: For a wrong or missing rank, the item type and the exact Publication, Proceedings Title, Conference Name and ISSN fields, and the SCImago or CORE edition you loaded (Settings → Venue Rank shows it).
+      render: text
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log
+      description: Settings → Advanced → Debug Output Logging. Lines with [venuerank] are the plugin's. Remove anything private.
+      render: text

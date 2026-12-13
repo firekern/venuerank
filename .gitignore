@@ -1,0 +1,6 @@
+*.xpi
+.DS_Store
+node_modules/
+test/integration/out*/
+updates.json
+.claude/

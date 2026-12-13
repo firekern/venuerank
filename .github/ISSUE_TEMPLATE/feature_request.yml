@@ -1,0 +1,11 @@
+name: Feature request
+description: An idea for Venue Rank
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What you would like, and the situation where it would help (a thesis bibliography, a CV, an evaluation committee).
+    validations:
+      required: true
